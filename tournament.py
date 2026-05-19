@@ -33,7 +33,7 @@ if __name__ == "__main__":
         (FlameFactory(), NormalStrategy()),
         (HealingCreatureFactory(), DefensiveStrategy())
     ]
-    print(" [ (Flameling+Normal),1(Healing+Defensive) ]")
+    print(" [ (Flameling+Normal), (Healing+Defensive) ]")
     battle(basic_list)
     print()
     print("Tournament 1 (error)")
