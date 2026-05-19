@@ -6,7 +6,7 @@ from ex0.factory import Creature, CreatureFactory
 
 
 class HealCapability(ABC):
-    """Abstrac capability for creatures that can heal."""
+    """Abstract capability for creatures that can heal."""
     @abstractmethod
     def heal(self) -> str:
         """Mothermethod for heal."""

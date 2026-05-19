@@ -76,7 +76,7 @@ class CreatureFactory(ABC):
 
     @abstractmethod
     def create_evolved(self) -> Creature:
-        """Motherclass for create base creature"""
+        """Motherclass for create evolved creature"""
         pass
 
 
