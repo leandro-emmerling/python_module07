@@ -3,9 +3,11 @@
 
 from .strategy import BattleStrategy, NormalStrategy
 from .strategy import AggressiveStrategy, DefensiveStrategy
+from .strategy import InvalidStrategyError
 
 
 __all__ = [
     "BattleStrategy", "NormalStrategy",
-    "AggressiveStrategy", "DefensiveStrategy"
+    "AggressiveStrategy", "DefensiveStrategy",
+    "InvalidStrategyError"
     ]

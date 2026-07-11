@@ -4,6 +4,7 @@ from ex0 import CreatureFactory, FlameFactory, AquaFactory
 from ex1 import HealingCreatureFactory, TransformCreatureFactory
 from ex2 import BattleStrategy, NormalStrategy
 from ex2 import AggressiveStrategy, DefensiveStrategy
+from ex2 import InvalidStrategyError
 
 
 def battle(fights: list[tuple[CreatureFactory, BattleStrategy]]) -> None:
@@ -23,8 +24,9 @@ def battle(fights: list[tuple[CreatureFactory, BattleStrategy]]) -> None:
             try:
                 strategy1.act(creature1)
                 strategy2.act(creature2)
-            except ValueError as e:
-                print(e)
+            except InvalidStrategyError as e:
+                print(f"Battle error, aborting tournament: {e}")
+                return
 
 
 if __name__ == "__main__":

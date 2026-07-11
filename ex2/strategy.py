@@ -6,6 +6,11 @@ from ex0.factory import Creature
 from ex1 import TransformCapability, HealCapability
 
 
+class InvalidStrategyError(Exception):
+    """Raised when a Creature is not valid for a given BattleStrategy."""
+    pass
+
+
 class BattleStrategy(ABC):
     """Abstract class for battle strategy."""
     @abstractmethod
@@ -37,11 +42,11 @@ class AggressiveStrategy(BattleStrategy):
         return isinstance(creature, TransformCapability)
 
     def act(self, creature: Creature) -> None:
-        """Act of the aggressive strategy -> transform, attack,. revert"""
+        """Act of the aggressive strategy -> transform, attack, revert"""
         if not self.is_valid(creature):
-            raise ValueError(f"Battle error, aborting tournament: "
-                             f"Invalid Creature '{creature.name}' "
-                             f"for this aggressive strategy")
+            raise InvalidStrategyError(
+                f"Invalid Creature '{creature.name}' "
+                f"for this aggressive strategy")
         if isinstance(creature, TransformCapability):
             print(creature.transform())
         print(creature.attack())
@@ -58,9 +63,9 @@ class DefensiveStrategy(BattleStrategy):
     def act(self, creature: Creature) -> None:
         """Act of the defensive strategy -> attack, heal"""
         if not self.is_valid(creature):
-            raise ValueError(f"Battle error, aborting tournament: "
-                             f"Invalid Creature '{creature.name}' "
-                             f"for this defensive strategy")
+            raise InvalidStrategyError(
+                f"Invalid Creature '{creature.name}' "
+                f"for this defensive strategy")
         print(creature.attack())
         if isinstance(creature, HealCapability):
             print(creature.heal())
